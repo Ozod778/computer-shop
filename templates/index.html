@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% block title %}TechZone - Kompyuter Do'koni Toshkent{% endblock %}
+{% block extra_css %}
+<style>
+.hero {
+    background: linear-gradient(135deg, var(--bg2) 0%, var(--bg3) 100%);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 5rem 3rem;
+    text-align: center;
+    margin-bottom: 4rem;
+    position: relative;
+    overflow: hidden;
+}
+.hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(14,165,233,0.08) 0%, transparent 70%);
+}
+.hero-badge {
+    display: inline-block;
+    background: rgba(14,165,233,0.15);
+    color: var(--primary);
+    border: 1px solid rgba(14,165,233,0.3);
+    border-radius: 100px;
+    padding: 0.4rem 1.2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+.hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+    color: white;
+}
+.hero h1 span { color: var(--primary); }
+.hero p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+.hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.hero-stats {
+    display: flex; justify-content: center; gap: 3rem;
+    margin-top: 3rem; padding-top: 2rem;
+    border-top: 1px solid var(--border);
+}
+.stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: white; }
+.stat-label { color: var(--text-muted); font-size: 0.85rem; }
+
+.cats-section { margin-bottom: 4rem; }
+.cats-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-top: 2rem; }
+.cat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+.cat-card:hover { border-color: var(--primary); background: rgba(14,165,233,0.05); transform: translateY(-3px); }
+.cat-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+.cat-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; color: white; }
+.cat-count { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.3rem; }
+
+.promo-banner {
+    background: linear-gradient(135deg, #0c4a6e, #0ea5e9);
+    border-radius: 20px;
+    padding: 2rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4rem;
+}
+.promo-text h3 { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; color: white; }
+.promo-text p { color: rgba(255,255,255,0.8); margin-top: 0.3rem; }
+
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.2rem; }
+    .cats-grid { grid-template-columns: repeat(3, 1fr); }
+    .hero-stats { gap: 1.5rem; }
+    .promo-banner { flex-direction: column; gap: 1rem; text-align: center; }
+}
+</style>
+{% endblock %}
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-badge">⚡ Toshkentning #1 Kompyuter Do'koni</div>
+    <h1>Eng Zo'r <span>Texnologiyalar</span><br>Siz Uchun!</h1>
+    <p>Gaming kompyuterlar, noutbuklar, monitorlar va aksessuarlar — barchasi bir joyda</p>
+    <div class="hero-btns">
+        <a href="/products" class="btn btn-primary"><i class="fa fa-th"></i> Barcha mahsulotlar</a>
+        <a href="/products?category=Kompyuterlar" class="btn btn-outline"><i class="fa fa-desktop"></i> Gaming PC</a>
+    </div>
+    <div class="hero-stats">
+        <div><div class="stat-num">500+</div><div class="stat-label">Mahsulot</div></div>
+        <div><div class="stat-num">2000+</div><div class="stat-label">Xaridor</div></div>
+        <div><div class="stat-num">5★</div><div class="stat-label">Reyting</div></div>
+        <div><div class="stat-num">24/7</div><div class="stat-label">Qo'llab-quvvatlash</div></div>
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="cats-section">
+    <div class="section-title">Kategoriyalar</div>
+    <div class="cats-grid">
+        <a href="/products?category=Kompyuterlar" class="cat-card">
+            <div class="cat-icon">🖥️</div>
+            <div class="cat-name">Kompyuterlar</div>
+            <div class="cat-count">Desktop PC</div>
+        </a>
+        <a href="/products?category=Noutbuklar" class="cat-card">
+            <div class="cat-icon">💻</div>
+            <div class="cat-name">Noutbuklar</div>
+            <div class="cat-count">Laptop</div>
+        </a>
+        <a href="/products?category=Monitorlar" class="cat-card">
+            <div class="cat-icon">🖱️</div>
+            <div class="cat-name">Monitorlar</div>
+            <div class="cat-count">Display</div>
+        </a>
+        <a href="/products?category=Aksessuarlar" class="cat-card">
+            <div class="cat-icon">⌨️</div>
+            <div class="cat-name">Aksessuarlar</div>
+            <div class="cat-count">Keyboard & Mouse</div>
+        </a>
+        <a href="/products?category=Komponentlar" class="cat-card">
+            <div class="cat-icon">🔧</div>
+            <div class="cat-name">Komponentlar</div>
+            <div class="cat-count">RAM, SSD, GPU</div>
+        </a>
+    </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="mb-4">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.5rem;">
+        <div>
+            <div class="section-title">Tavsiya Etilgan</div>
+            <div class="section-sub">Eng ko'p sotilgan mahsulotlar</div>
+        </div>
+        <a href="/products" class="btn btn-outline btn-sm">Barchasi <i class="fa fa-arrow-right"></i></a>
+    </div>
+    <div class="grid-4">
+        {% for product in featured %}
+        <div class="product-card">
+            <div class="product-img">
+                <span style="font-size:5rem;">
+                    {% if product.category == 'Kompyuterlar' %}🖥️
+                    {% elif product.category == 'Noutbuklar' %}💻
+                    {% elif product.category == 'Monitorlar' %}🖥
+                    {% elif product.category == 'Aksessuarlar' %}⌨️
+                    {% else %}🔧{% endif %}
+                </span>
+            </div>
+            <div class="product-info">
+                {% if product.old_price %}<span class="badge badge-sale">CHEGIRMA</span>{% endif %}
+                <div class="product-category">{{ product.category }}</div>
+                <div class="product-name">{{ product.name }}</div>
+                <div class="product-rating">
+                    {% for i in range(product.rating|int) %}⭐{% endfor %}
+                    <span style="color:var(--text-muted);">({{ product.rating }})</span>
+                </div>
+                <div>
+                    <span class="product-price">{{ "{:,.0f}".format(product.price) }} so'm</span>
+                    {% if product.old_price %}
+                    <span class="product-old-price">{{ "{:,.0f}".format(product.old_price) }}</span>
+                    {% endif %}
+                </div>
+                <div class="product-actions">
+                    <form action="/add_to_cart/{{ product.id }}" method="POST" style="flex:1;">
+                        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+                            <i class="fa fa-cart-plus"></i> Savatga
+                        </button>
+                    </form>
+                    <a href="/product/{{ product.id }}" class="btn btn-outline"><i class="fa fa-eye"></i></a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- PROMO BANNER -->
+<div class="promo-banner">
+    <div class="promo-text">
+        <h3>🎮 Gaming PC — Maxsus Chegirma!</h3>
+        <p>RTX 4070 li kompyuterlar — 15% chegirma bilan</p>
+    </div>
+    <a href="/products?category=Kompyuterlar" class="btn" style="background:white; color:var(--primary-dark);">
+        Ko'rish <i class="fa fa-arrow-right"></i>
+    </a>
+</div>
+
+{% endblock %}

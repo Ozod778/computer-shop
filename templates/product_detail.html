@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} - TechZone{% endblock %}
+{% block extra_css %}
+<style>
+.product-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-bottom: 4rem; }
+.detail-img {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; display: flex; align-items: center;
+    justify-content: center; padding: 3rem; font-size: 10rem;
+    min-height: 350px;
+}
+.detail-info { display: flex; flex-direction: column; gap: 1.2rem; }
+.breadcrumb { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem; }
+.breadcrumb a { color: var(--primary); text-decoration: none; }
+.detail-name { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: white; line-height: 1.2; }
+.detail-price { font-size: 2.5rem; font-weight: 700; color: var(--accent); }
+.detail-old-price { font-size: 1.1rem; color: var(--text-muted); text-decoration: line-through; }
+.detail-desc { color: var(--text-muted); line-height: 1.7; }
+.specs-list { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem; }
+.specs-list h4 { font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 0.8rem; }
+.spec-item { display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+.spec-item:last-child { border-bottom: none; }
+.spec-item::before { content: '✓'; color: var(--primary); font-weight: 700; }
+.add-cart-section { display: flex; gap: 1rem; align-items: center; }
+.qty-input {
+    background: var(--bg3); border: 1px solid var(--border);
+    color: var(--text); border-radius: 10px; padding: 0.7rem 1rem;
+    font-size: 1rem; width: 80px; text-align: center;
+    font-family: 'DM Sans', sans-serif;
+}
+.related-section { margin-top: 4rem; }
+.save-badge {
+    background: rgba(239,68,68,0.15); color: var(--danger);
+    border: 1px solid var(--danger); border-radius: 8px;
+    padding: 0.3rem 0.8rem; font-size: 0.85rem; font-weight: 700;
+    display: inline-block;
+}
+@media (max-width: 768px) {
+    .product-detail { grid-template-columns: 1fr; }
+    .detail-img { min-height: 200px; font-size: 6rem; }
+}
+</style>
+{% endblock %}
+{% block content %}
+
+<div class="breadcrumb">
+    <a href="/">Bosh sahifa</a> / <a href="/products">Mahsulotlar</a> / <a href="/products?category={{ product.category }}">{{ product.category }}</a> / {{ product.name }}
+</div>
+
+<div class="product-detail">
+    <div class="detail-img">
+        {% if product.category == 'Kompyuterlar' %}🖥️
+        {% elif product.category == 'Noutbuklar' %}💻
+        {% elif product.category == 'Monitorlar' %}🖥
+        {% elif product.category == 'Aksessuarlar' %}⌨️
+        {% else %}🔧{% endif %}
+    </div>
+
+    <div class="detail-info">
+        <div>
+            <div style="color:var(--primary); font-weight:600; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.05em;">{{ product.category }}</div>
+            <div class="detail-name">{{ product.name }}</div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+            <div style="color:#fbbf24; font-size:1.1rem;">{% for i in range(product.rating|int) %}⭐{% endfor %}</div>
+            <span style="color:var(--text-muted);">{{ product.rating }}/5.0</span>
+            {% if product.old_price %}
+            <span class="save-badge">
+                {{ ((1 - product.price/product.old_price)*100)|int }}% tejash
+            </span>
+            {% endif %}
+        </div>
+
+        <div>
+            <span class="detail-price">{{ "{:,.0f}".format(product.price) }} so'm</span>
+            {% if product.old_price %}
+            <div class="detail-old-price">{{ "{:,.0f}".format(product.old_price) }} so'm</div>
+            {% endif %}
+        </div>
+
+        <div class="detail-desc">{{ product.description }}</div>
+
+        <div class="specs-list">
+            <h4>📋 Texnik xususiyatlar</h4>
+            {% for spec in product.specs %}
+            <div class="spec-item">{{ spec }}</div>
+            {% endfor %}
+        </div>
+
+        <div style="color: var(--success); font-size:0.9rem;">
+            <i class="fa fa-check-circle"></i> Mavjud: <strong>{{ product.stock }} dona</strong>
+        </div>
+
+        <form action="/add_to_cart/{{ product.id }}" method="POST">
+            <div class="add-cart-section">
+                <input type="number" name="qty" value="1" min="1" max="{{ product.stock }}" class="qty-input">
+                <button type="submit" class="btn btn-accent" style="flex:1; justify-content:center; font-size:1rem;">
+                    <i class="fa fa-shopping-cart"></i> Savatga qo'shish
+                </button>
+            </div>
+        </form>
+
+        <div style="display:flex; gap:1rem; font-size:0.85rem; color:var(--text-muted);">
+            <span><i class="fa fa-truck"></i> Toshkent bo'ylab yetkazib berish</span>
+            <span><i class="fa fa-shield-alt"></i> 1 yil kafolat</span>
+        </div>
+    </div>
+</div>
+
+{% if related %}
+<div class="related-section">
+    <div class="section-title mb-3">O'xshash Mahsulotlar</div>
+    <div class="grid-3">
+        {% for p in related %}
+        <div class="product-card">
+            <div class="product-img">
+                <span style="font-size:4rem;">
+                    {% if p.category == 'Kompyuterlar' %}🖥️{% elif p.category == 'Noutbuklar' %}💻{% elif p.category == 'Monitorlar' %}🖥{% elif p.category == 'Aksessuarlar' %}⌨️{% else %}🔧{% endif %}
+                </span>
+            </div>
+            <div class="product-info">
+                <div class="product-name">{{ p.name }}</div>
+                <div class="product-price">{{ "{:,.0f}".format(p.price) }} so'm</div>
+                <div class="product-actions">
+                    <a href="/product/{{ p.id }}" class="btn btn-outline btn-sm" style="flex:1; justify-content:center;">Ko'rish</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

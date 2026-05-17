@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Mahsulotlar - TechZone{% endblock %}
+{% block extra_css %}
+<style>
+.page-header { margin-bottom: 2rem; }
+.page-header h1 { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; }
+.filters {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.5rem;
+    display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+.filter-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.filter-group label { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
+.filter-group select, .filter-group input {
+    background: var(--bg3); border: 1px solid var(--border);
+    color: var(--text); border-radius: 8px; padding: 0.5rem 0.8rem;
+    font-family: 'DM Sans', sans-serif; outline: none;
+}
+.filter-group select:focus, .filter-group input:focus { border-color: var(--primary); }
+.results-info { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem; }
+.cat-pills { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.cat-pill {
+    padding: 0.4rem 1rem; border-radius: 100px;
+    border: 1px solid var(--border);
+    background: var(--card); color: var(--text-muted);
+    text-decoration: none; font-size: 0.85rem; transition: all 0.2s;
+}
+.cat-pill:hover, .cat-pill.active { border-color: var(--primary); color: var(--primary); background: rgba(14,165,233,0.1); }
+.stock-info { font-size: 0.8rem; color: var(--success); margin-top: 0.3rem; }
+.no-results { text-align: center; padding: 4rem 2rem; color: var(--text-muted); }
+.no-results .icon { font-size: 3rem; margin-bottom: 1rem; }
+</style>
+{% endblock %}
+{% block content %}
+
+<div class="page-header">
+    <h1>🛒 Mahsulotlar</h1>
+</div>
+
+<!-- Category pills -->
+<div class="cat-pills">
+    <a href="/products" class="cat-pill {% if not selected_category %}active{% endif %}">Barchasi</a>
+    {% for cat in categories %}
+    <a href="/products?category={{ cat }}" class="cat-pill {% if selected_category == cat %}active{% endif %}">{{ cat }}</a>
+    {% endfor %}
+</div>
+
+<!-- Filters -->
+<form class="filters" method="GET" action="/products">
+    {% if selected_category %}
+    <input type="hidden" name="category" value="{{ selected_category }}">
+    {% endif %}
+    <div class="filter-group">
+        <label>Qidirish</label>
+        <input type="text" name="search" value="{{ search }}" placeholder="Mahsulot nomi...">
+    </div>
+    <div class="filter-group">
+        <label>Saralash</label>
+        <select name="sort">
+            <option value="">Default</option>
+            <option value="price_asc" {% if sort=='price_asc' %}selected{% endif %}>Narx: Arzon → Qimmat</option>
+            <option value="price_desc" {% if sort=='price_desc' %}selected{% endif %}>Narx: Qimmat → Arzon</option>
+            <option value="name" {% if sort=='name' %}selected{% endif %}>Nomi bo'yicha</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary" style="align-self:flex-end;">
+        <i class="fa fa-filter"></i> Filtrlash
+    </button>
+    <a href="/products" class="btn btn-outline" style="align-self:flex-end;">
+        <i class="fa fa-times"></i> Tozalash
+    </a>
+</form>
+
+<div class="results-info">{{ products|length }} ta mahsulot topildi</div>
+
+{% if products %}
+<div class="grid-4">
+    {% for product in products %}
+    <div class="product-card">
+        <div class="product-img">
+            <span style="font-size:5rem;">
+                {% if product.category == 'Kompyuterlar' %}🖥️
+                {% elif product.category == 'Noutbuklar' %}💻
+                {% elif product.category == 'Monitorlar' %}🖥
+                {% elif product.category == 'Aksessuarlar' %}⌨️
+                {% else %}🔧{% endif %}
+            </span>
+        </div>
+        <div class="product-info">
+            {% if product.old_price %}<span class="badge badge-sale">CHEGIRMA</span>{% endif %}
+            <div class="product-category">{{ product.category }}</div>
+            <div class="product-name">{{ product.name }}</div>
+            <div class="product-rating">{% for i in range(product.rating|int) %}⭐{% endfor %} {{ product.rating }}</div>
+            <div class="stock-info"><i class="fa fa-check-circle"></i> Mavjud: {{ product.stock }} dona</div>
+            <div style="margin-top:0.5rem;">
+                <span class="product-price">{{ "{:,.0f}".format(product.price) }} so'm</span>
+                {% if product.old_price %}
+                <span class="product-old-price">{{ "{:,.0f}".format(product.old_price) }}</span>
+                {% endif %}
+            </div>
+            <div class="product-actions">
+                <form action="/add_to_cart/{{ product.id }}" method="POST" style="flex:1;">
+                    <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+                        <i class="fa fa-cart-plus"></i> Savatga
+                    </button>
+                </form>
+                <a href="/product/{{ product.id }}" class="btn btn-outline"><i class="fa fa-eye"></i></a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="no-results">
+    <div class="icon">🔍</div>
+    <h3>Mahsulot topilmadi</h3>
+    <p>Boshqa kalit so'z yoki kategoriya bilan qidiring</p>
+    <a href="/products" class="btn btn-primary" style="margin-top:1rem;">Barchasini ko'rish</a>
+</div>
+{% endif %}
+{% endblock %}

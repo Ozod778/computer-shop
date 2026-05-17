@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Biz Haqimizda - TechZone{% endblock %}
+{% block content %}
+<div style="max-width:800px; margin:0 auto;">
+    <h1 style="font-family:'Syne',sans-serif; font-size:2.5rem; font-weight:800; margin-bottom:1rem;">Biz Haqimizda</h1>
+    <p style="color:var(--text-muted); font-size:1.1rem; margin-bottom:3rem; line-height:1.7;">
+        TechZone — 2018 yildan beri Toshkentdagi eng ishonchli kompyuter do'koni.
+    </p>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-bottom:3rem;">
+        <div style="background:var(--card); border:1px solid var(--border); border-radius:16px; padding:2rem; text-align:center;">
+            <div style="font-size:2.5rem; margin-bottom:0.5rem;">🏆</div>
+            <div style="font-family:'Syne',sans-serif; font-size:2rem; font-weight:800; color:var(--primary);">6+</div>
+            <div style="color:var(--text-muted);">Yillik tajriba</div>
+        </div>
+        <div style="background:var(--card); border:1px solid var(--border); border-radius:16px; padding:2rem; text-align:center;">
+            <div style="font-size:2.5rem; margin-bottom:0.5rem;">👥</div>
+            <div style="font-family:'Syne',sans-serif; font-size:2rem; font-weight:800; color:var(--primary);">2000+</div>
+            <div style="color:var(--text-muted);">Mamnun xaridorlar</div>
+        </div>
+        <div style="background:var(--card); border:1px solid var(--border); border-radius:16px; padding:2rem; text-align:center;">
+            <div style="font-size:2.5rem; margin-bottom:0.5rem;">📦</div>
+            <div style="font-family:'Syne',sans-serif; font-size:2rem; font-weight:800; color:var(--primary);">500+</div>
+            <div style="color:var(--text-muted);">Mahsulot assortimenti</div>
+        </div>
+    </div>
+
+    <div style="background:var(--card); border:1px solid var(--border); border-radius:16px; padding:2rem; margin-bottom:2rem;">
+        <h2 style="font-family:'Syne',sans-serif; font-weight:700; margin-bottom:1rem;">📞 Aloqa ma'lumotlari</h2>
+        <div style="display:grid; gap:0.8rem;">
+            <div style="display:flex; gap:1rem; align-items:center;">
+                <span style="font-size:1.3rem;">📱</span>
+                <div><div style="font-weight:600;">Telefon</div><div style="color:var(--text-muted);">+998 90 123-45-67</div></div>
+            </div>
+            <div style="display:flex; gap:1rem; align-items:center;">
+                <span style="font-size:1.3rem;">✉️</span>
+                <div><div style="font-weight:600;">Email</div><div style="color:var(--text-muted);">info@techzone.uz</div></div>
+            </div>
+            <div style="display:flex; gap:1rem; align-items:center;">
+                <span style="font-size:1.3rem;">📍</span>
+                <div><div style="font-weight:600;">Manzil</div><div style="color:var(--text-muted);">Toshkent, Chilonzor tumani, Qoratosh ko'chasi 15</div></div>
+            </div>
+            <div style="display:flex; gap:1rem; align-items:center;">
+                <span style="font-size:1.3rem;">🕐</span>
+                <div><div style="font-weight:600;">Ish vaqti</div><div style="color:var(--text-muted);">Dushanba-Shanba: 9:00 - 19:00</div></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

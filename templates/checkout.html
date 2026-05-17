@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Buyurtma - TechZone{% endblock %}
+{% block extra_css %}
+<style>
+.checkout-layout { display: grid; grid-template-columns: 1fr 380px; gap: 2rem; }
+.checkout-form { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; }
+.checkout-form h2 { font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 1.5rem; }
+.form-group { margin-bottom: 1.2rem; }
+.form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.9rem; color: var(--text-muted); }
+.form-group input, .form-group textarea {
+    width: 100%; background: var(--bg3); border: 1px solid var(--border);
+    color: var(--text); border-radius: 10px; padding: 0.8rem 1rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem; outline: none;
+    transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group textarea:focus { border-color: var(--primary); }
+.form-group textarea { resize: vertical; min-height: 80px; }
+.order-review { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; height: fit-content; position: sticky; top: 90px; }
+.order-item { display: flex; justify-content: space-between; align-items: center; padding: 0.7rem 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+.order-item:last-child { border-bottom: none; }
+.order-total { display: flex; justify-content: space-between; font-size: 1.3rem; font-weight: 700; color: var(--accent); padding-top: 1rem; margin-top: 0.5rem; border-top: 2px solid var(--border); }
+@media (max-width: 768px) { .checkout-layout { grid-template-columns: 1fr; } }
+</style>
+{% endblock %}
+{% block content %}
+<h1 style="font-family:'Syne',sans-serif; font-size:2rem; font-weight:800; margin-bottom:2rem;">📦 Buyurtma Berish</h1>
+
+<div class="checkout-layout">
+    <div class="checkout-form">
+        <h2>📋 Ma'lumotlaringiz</h2>
+        <form action="/checkout" method="POST">
+            <div class="form-group">
+                <label>To'liq ismingiz *</label>
+                <input type="text" name="name" required placeholder="Ism Familiya">
+            </div>
+            <div class="form-group">
+                <label>Telefon raqam *</label>
+                <input type="tel" name="phone" required placeholder="+998 90 123-45-67">
+            </div>
+            <div class="form-group">
+                <label>Yetkazib berish manzili *</label>
+                <textarea name="address" required placeholder="Toshkent, Chilonzor tumani, ..."></textarea>
+            </div>
+            <div style="background:rgba(14,165,233,0.1); border:1px solid rgba(14,165,233,0.2); border-radius:10px; padding:1rem; margin-bottom:1.5rem; font-size:0.9rem; color:var(--text-muted);">
+                <i class="fa fa-info-circle" style="color:var(--primary);"></i>
+                To'lov yetkazib berish vaqtida naqd pul orqali amalga oshiriladi.
+            </div>
+            <button type="submit" class="btn btn-accent" style="width:100%; justify-content:center; font-size:1rem; padding:1rem;">
+                <i class="fa fa-check-circle"></i> Buyurtmani tasdiqlash
+            </button>
+        </form>
+    </div>
+
+    <div class="order-review">
+        <h3 style="font-family:'Syne',sans-serif; font-weight:700; margin-bottom:1rem;">🧾 Buyurtma tarkibi</h3>
+        {% for item in cart_items %}
+        <div class="order-item">
+            <div>
+                <div style="font-weight:500;">{{ item.name[:25] }}{% if item.name|length > 25 %}...{% endif %}</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">x{{ item.quantity }}</div>
+            </div>
+            <span style="font-weight:600;">{{ "{:,.0f}".format(item.subtotal) }}</span>
+        </div>
+        {% endfor %}
+        <div class="order-total">
+            <span>Jami:</span>
+            <span>{{ "{:,.0f}".format(total) }} so'm</span>
+        </div>
+        <div style="margin-top:1rem; font-size:0.85rem; color:var(--success);">
+            <i class="fa fa-truck"></i> Yetkazib berish bepul
+        </div>
+    </div>
+</div>
+{% endblock %}
